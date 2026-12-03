@@ -71,7 +71,7 @@ void setup() {
     attachInterrupt(digitalPinToInterrupt(START_STOP), startStopActions, RISING);
 
     Serial.begin(115200);
-    
+    Serial.println("sct:" + String(sectors));
     scheduler = new Scheduler();
     scheduler->init(100);
 
@@ -89,8 +89,6 @@ void setup() {
 
     readMsgTask = new ReadMsgTask();
     readMsgTask->init(100);
-    sleepTask->setActive(true);
-
     
     scheduler->addTask(ledControlTask);
     scheduler->addTask(sweepTask);
@@ -101,17 +99,16 @@ void setup() {
 }
 
 void loop() {
-    Serial.println("sct:" + String(sectors));
     if (context.getSleepFlag()) {
         context.setSleepFlag(false);
         sleepTask->setActive(true);
     }
-    scheduler->schedule();
+    
     context.getState() == IDLE ?  Serial.println("st:IDLE") :
     context.getState() == WORKING ? Serial.println("st:WORKING") :
     context.getState() == PRE_ALARM ? Serial.println("st:PRE_ALARM")  :
     context.getState() == ALARM ? Serial.println("st:ALARM")  : 
     Serial.println("");
-    //Context::getInstance().isIdle() ? Serial.println("st:IDLE") :Context::getInstance().isWorking() ? Serial.println("st:WORKING") : Context::getInstance().isPreAlarm() ? Serial.println("st:PREALARM") : Context::getInstance().isAlarm() ? Serial.println("st:ALARM"):Serial.println("");
+    scheduler->schedule();
 }
 

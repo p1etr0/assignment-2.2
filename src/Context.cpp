@@ -2,6 +2,7 @@
 
 // Il costruttore ora è privato e viene richiamato solo internamente da getInstance()
 Context::Context() {
+    
     this->radarState = IDLE;
     this->currentSector = 0;
     this->controlSweep = RSU;

@@ -4,7 +4,6 @@ public class DashboardController  {
 
 	SerialCommChannel channel;
 	Dashboard view;
-	//LogView logger;
 	
 	public DashboardController(String port, Dashboard view) throws Exception {
 		this.view = view;

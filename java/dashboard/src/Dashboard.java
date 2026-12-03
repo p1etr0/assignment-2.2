@@ -31,7 +31,6 @@ class Dashboard extends JFrame implements ActionListener  {
     	JPanel mainPanel = new JPanel();
     	mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
 
-    	//mainPanel.add(Box.createRigidArea(new Dimension(0,20)));
 		mainPanel.add(Box.createRigidArea(new Dimension(0,20)));
     	JPanel infoLine = new JPanel();
     	infoLine.setLayout(new BoxLayout(infoLine, BoxLayout.LINE_AXIS));
@@ -175,7 +174,13 @@ class Dashboard extends JFrame implements ActionListener  {
 
 	public void updateState(String state){
 		SwingUtilities.invokeLater(() -> {
+			if (state.equals("IDLE")){
+				setEnabledButton(false, false, false, false, false, false);
+			}else if (currentState.getText().equals("IDLE") && state.equals("WORKING")){
+				setEnabledButton(false, false, false, false, true, false);
+			}
 			currentState.setText(state);
+			
 		});
 		
 	}
