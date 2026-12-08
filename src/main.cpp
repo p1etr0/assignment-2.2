@@ -1,80 +1,75 @@
 #include "Arduino.h"
 
-#include "Context.h"
+#include "Config.h"
 
-#include "Scheduler.h"
+//#include "Context.h
 
-#include "tasks/SweepTask.h"
-#include "tasks/LedControlTask.h"
-#include "tasks/SenseDistanceTask.h"
+#include "kernel/Scheduler.h"
 
-#define POT A0
-#define TEMP A1
-#define START_STOP 2
-#define RESET 3
-#define GREEN_LED 5
-#define RED_LED 6
-#define ECHO 7
-#define TRIG 8
-#define MOTOR 9
+// #include "tasks/SweepTask.h"
+// #include "tasks/LedControlTask.h"
+// #include "tasks/SenseDistanceTask.h"
 
 
-Context& context = Context::getInstance();
 
-Scheduler* scheduler;
 
-LedControlTask* ledControlTask;
-SweepTask* sweepTask;
-SenseDistanceTask* senseDistanceTask;
+//Context& context = Context::getInstance();
 
-void resetAction() {
-    if (context.isAlarm()){
-        context.setWorking();
-    }
-}
+Scheduler sched;
 
-void startStopActions() {
-    if (context.isIdle()) {
-        context.setWorking();
-    } else if (context.isWorking()) {
-        context.setIdle();
-    }
-}
+// LedControlTask* ledControlTask;
+// SweepTask* sweepTask;
+// SenseDistanceTask* senseDistanceTask;
+
+// void resetAction() {
+//     if (context.isAlarm()){
+//         context.setWorking();
+//     }
+// }
+
+// void startStopActions() {
+//     if (context.isIdle()) {
+//         context.setWorking();
+//     } else if (context.isWorking()) {
+//         context.setIdle();
+//     }
+// }
 
 void setup() {
-    pinMode(TEMP, INPUT);
-    pinMode(START_STOP, INPUT);
-    pinMode(RESET, INPUT);
-    pinMode(GREEN_LED, OUTPUT);
-    pinMode(RED_LED, OUTPUT);
-    pinMode(TRIG, OUTPUT);
-    pinMode(ECHO, INPUT);
-    pinMode(POT, INPUT);
+    pinMode(PIN_TEMP, INPUT);
+    pinMode(PIN_BTN_START, INPUT);
+    pinMode(PIN_BTN_STOP, INPUT);
+    pinMode(PIN_BTN_RESET, INPUT);
+    pinMode(PIN_LED_ON, OUTPUT);
+    pinMode(PIN_LED_ALARM, OUTPUT);
 
-    attachInterrupt(digitalPinToInterrupt(RESET), resetAction, RISING);
-    attachInterrupt(digitalPinToInterrupt(START_STOP), startStopActions, RISING);
+    pinMode(PIN_TRIG, OUTPUT);
+    pinMode(PIN_ECHO, INPUT);
+    
+    pinMode(PIN_POT, INPUT);
 
-    Serial.begin(9600);
+    // attachInterrupt(digitalPinToInterrupt(RESET), resetAction, RISING);
+    // attachInterrupt(digitalPinToInterrupt(START_STOP), startStopActions, RISING);
 
-    scheduler = new Scheduler();
-    scheduler->init(100);
+    // Serial.begin(9600);
 
+    sched.init(100);
 
-    sweepTask = new SweepTask(MOTOR, POT);
-    sweepTask->init(1000);
+    // sweepTask = new SweepTask(MOTOR, POT);
+    // sweepTask->init(1000);
 
-    ledControlTask = new LedControlTask(RED_LED, GREEN_LED);
-    ledControlTask->init(30000);
+    // ledControlTask = new LedControlTask(RED_LED, GREEN_LED);
+    // ledControlTask->init(30000);
 
-    senseDistanceTask = new SenseDistanceTask(TRIG, ECHO, TEMP);
-    senseDistanceTask->init(100);
+    // senseDistanceTask = new SenseDistanceTask(TRIG, ECHO, TEMP);
+    // senseDistanceTask->init(100);
 
-    scheduler->addTask(ledControlTask);
-    scheduler->addTask(sweepTask);
-    scheduler->addTask(senseDistanceTask);
+    // sched->addTask(ledControlTask);
+    // sched->addTask(sweepTask);
+    // sched->addTask(senseDistanceTask);
 }
 
 void loop() {
-    scheduler->schedule();
+    sched.schedule();
 }
 

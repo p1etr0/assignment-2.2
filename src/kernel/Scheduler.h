@@ -1,17 +1,15 @@
 #ifndef __SCHEDULER__
 #define __SCHEDULER__
 
-#include "tasks/Task.h"
+#include "Task.h"
 
-#define MAX_TASKS 10
+#define MAX_TASKS 50
 
 class Scheduler {
-
+  
   int basePeriod;
   int nTasks;
-  Task* taskList[MAX_TASKS]; 
-  const int D1 = 1;
-  const int D2 = 2; 
+  Task* taskList[MAX_TASKS];  
 
 public:
   void init(int basePeriod);  

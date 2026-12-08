@@ -1,41 +1,33 @@
 #include "ServoMotor.h"
-#include "Arduino.h"
 
+ServoMotor::ServoMotor(int pin){
+  this->pin = pin;  
+  _on = false;
+} 
 
-
-ServoMotor::ServoMotor(int pin, int sectors) {
-    this->pin = pin;
-    this->sectors = sectors;
-    this->dir = BACKWARD;
-    this->position = 0;
-    this->motor.attach(pin);
+void ServoMotor::on() {
+    motor.attach(pin);
+    _on = true;
 }
 
-void ServoMotor::sweep() {
-    // il tick fa avanzare o tornare indietro di un valore degli n
-    // in base alla direzione del servomotore
-    position += (dir * sectors);
-
-    if(position >= 180) {
-        dir = BACKWARD;
-    } else if(position <= 0) {
-        dir = FORWARD;
-    }
-
-    setPosition(position);
-    //Serial.print("ServoMotor::sweep() - position: " + String(position) + "\n");
+void ServoMotor::off() {
+    motor.detach();
+    _on = false;
 }
 
-void ServoMotor::setPosition(int angle) {
-    angle = constrain(angle, 0, 180);
-    this->position = angle;
-
-    float coeff = (2400.0 - 544.0) / 180.0;
-    int pulse = 544 + angle * coeff;
-    motor.write(pulse);
+bool ServoMotor::isOn() {
+    return _on;
 }
 
-
-
-
-
+void ServoMotor::setPosition(int angle){
+	if (angle > 180){
+		angle = 180;
+	} else if (angle < 0){
+		angle = 0;
+	}
+  // 750 -> 0, 2250 -> 180 
+  // 750 + angle*(2250-750)/180
+  // updated values: min is 544, max 2400 (see ServoTimer2 doc)
+  float coeff = (2400.0-544.0)/180;
+  motor.write(544 + angle*coeff);              
+}

@@ -1,25 +1,24 @@
 #ifndef __POTENTIOMETER__
 #define __POTENTIOMETER__
 
-class Potentiometer {
- 
-public: 
-  Potentiometer(int pin);
-  
-  float getValue();
 
-  // ci serve sapere il tempo l'ultima lettura?
-  // forse per debounce?
-  virtual void sync();
-  long getLastSyncTime();
+class Potentiometer { 
+    Potentiometer(int pin);
 
-protected: 
-  void updateSyncTime(long time);
+public:
+    float getValue();
+
+    virtual void sync() = 0;
+    long getLastSyncTime();
+
+protected:
+    void updateSyncTime(long time);
 
 private:
-  long lastTimeSync;
-  int pin;
-  float value;
+    int pin;
+    long lastSyncTime;
+    float value;
+
 };
 
 #endif
