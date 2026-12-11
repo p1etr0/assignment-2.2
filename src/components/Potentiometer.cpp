@@ -3,7 +3,9 @@
 
 Potentiometer::Potentiometer(int pin) {
     // Constructor implementation
-    this -> pin = pin;
+    this->pin = pin;
+    this->value = 0;
+    this->lastSyncTime = 0;
 }
 
 void Potentiometer::sync() {

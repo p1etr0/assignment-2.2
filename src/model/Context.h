@@ -4,7 +4,7 @@
 class Context {
 
 public:
-    Context();
+    Context(int nSectors);
 
     bool isIdle();
     bool isWorking();
@@ -17,11 +17,11 @@ public:
     void setPreAlarm();
     void setAlarm();
     
-    void setDistance(float distance);
-    float getDistance();
+    void setDetection(float distance,int sector);
+    float getDetection(int sector);
+    void resetDetections();
 
-    void setSector(int sector);
-    int getSector();
+    int getNSectors();
 
 private:
     //duplicato x ora TODO
@@ -30,11 +30,10 @@ private:
         WORKING,
         PRE_ALARM,
         ALARM
-    };
-    
-    SystemState systemState;
-    float distance;
-    int sector;
+    } systemState;
+
+    float* detections;
+    int nSectors;
 };
 
 #endif

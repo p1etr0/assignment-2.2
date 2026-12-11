@@ -1,7 +1,13 @@
 #include "Context.h"
+#include "components/Sonar.h"
 
-Context::Context() {
-    systemState = IDLE;
+Context::Context(int nSectors) {
+    this -> systemState = IDLE;
+    this -> nSectors = nSectors;
+    detections = new float[nSectors];
+    for (int i = 0; i < nSectors; i++) {
+        detections[i] = NO_OBJ_DETECTED;
+    }
 }
 
 bool Context::isIdle() {
@@ -38,18 +44,25 @@ void Context::setAlarm() {
     this->systemState = ALARM;
 }
 
-void Context::setDistance(float distance) {
-    this->distance = distance;
+void Context::setDetection(float distance, int sector) {
+    if (sector >= 0 && sector < this->nSectors) {
+        this->detections[sector] = distance;
+    }
 }
 
-float Context::getDistance() {
-    return distance;
+float Context::getDetection(int sector) {
+    if (sector >= 0 && sector < this->nSectors) {
+        return this->detections[sector];
+    }
+    return NO_OBJ_DETECTED;
 }
 
-void Context::setSector(int sector) {
-    this->sector = sector;
+int Context::getNSectors() {
+    return this->nSectors;
 }
 
-int Context::getSector() {
-    return sector;
+void Context::resetDetections() {
+    for (int i = 0; i < nSectors; i++) {
+        detections[i] = NO_OBJ_DETECTED;
+    }
 }

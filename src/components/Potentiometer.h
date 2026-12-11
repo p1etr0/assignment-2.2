@@ -3,12 +3,12 @@
 
 
 class Potentiometer { 
-    Potentiometer(int pin);
-
+    
 public:
+    Potentiometer(int pin);
     float getValue();
 
-    virtual void sync() = 0;
+    void sync();
     long getLastSyncTime();
 
 protected:
