@@ -1,6 +1,8 @@
 #include "ControllerTask.h"
 #include <Arduino.h>
 #include "components/Sonar.h"
+#include <avr/sleep.h>
+
 
 
 ControllerTask::ControllerTask(int D1, int D2, Context* pContext, ControlCommands* pControlCommands) {
@@ -23,6 +25,15 @@ void ControllerTask::tick() {
 
             if (pControlCommands->consumeStart()) {
                 setState(WORKING);
+            } else if (elapsedTimeInState() > 500) {
+                Serial.flush();
+                set_sleep_mode(SLEEP_MODE_PWR_DOWN);
+                sleep_enable();
+                sleep_mode();
+                sleep_disable();
+                if (pControlCommands->consumeStart()) {
+                    setState(WORKING);
+                }
             }
             break;
         case WORKING:

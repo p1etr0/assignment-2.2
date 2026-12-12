@@ -16,7 +16,7 @@ public:
 
 private:
 
-    bool startRequested;
+    volatile bool startRequested;
     bool stopRequested;
     bool resetRequested;
 
