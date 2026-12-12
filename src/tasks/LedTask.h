@@ -7,11 +7,20 @@
 
 class LedTask: public Task {
 public:
-    LedTask(Led* pLedOn,Led* pLedAlarm ,Context* pContext);
+    LedTask(Led* pLedOn, Led* pLedAlarm, Context* pContext, unsigned long blinkPeriod = 500);
     void tick();
 
 private:
-    enum { ON, OFF };
+    enum LedState { OFF, ON, ALARM_ON, BLINK_ON, BLINK_OFF };
+    LedState state;
+    bool justEntered;
+    unsigned long stateTimestamp;
+    unsigned long blinkPeriod;
+    
+    void setState(LedState newState);
+    bool checkAndSetJustEntered();
+    unsigned long elapsedTimeInState();
+    void syncStateWithContext();
     
     Context* pContext;
     Led* pLedOn;

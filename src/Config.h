@@ -12,4 +12,12 @@
 #define PIN_POT       A0
 #define PIN_TEMP      A1
 
+#define BASE_PERIOD        50
+#define N_SECTORS          10
+#define SPEED_NORMAL_MS    500
+#define SPEED_PRE_ALARM_MS 200
+#define DIST_ALARM         20
+#define DIST_PRE_ALARM     50
+#define ALARM_BLINK_MS     500
+
 #endif
